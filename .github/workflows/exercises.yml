@@ -1,0 +1,43 @@
+name: Cohort exercises
+
+on:
+  push:
+    paths:
+      - "exercises/**"
+      - ".github/workflows/exercises.yml"
+  pull_request:
+    paths:
+      - "exercises/**"
+      - ".github/workflows/exercises.yml"
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "Week to test (0-8, or all)"
+        required: false
+        default: "all"
+
+jobs:
+  week-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        week: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Run week checks
+        if: github.event.inputs.week == 'all' || github.event.inputs.week == '' || github.event.inputs.week == matrix.week
+        run: |
+          chmod +x exercises/run-week.sh
+          exercises/run-week.sh ${{ matrix.week }}
+
+  cohort-workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check cohort workspace compiles
+        run: cargo check --manifest-path exercises/cohort-workspace/Cargo.toml

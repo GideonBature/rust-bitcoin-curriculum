@@ -1,0 +1,17 @@
+[package]
+name = "node"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "node"
+path = "src/main.rs"
+
+[dependencies]
+argh = "0.1"
+btclib = { path = "../lib" }
+dashmap = "6"
+tokio = { version = "1", features = ["full"] }

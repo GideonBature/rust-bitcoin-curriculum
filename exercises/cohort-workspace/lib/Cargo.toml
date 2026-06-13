@@ -1,0 +1,17 @@
+[package]
+name = "btclib"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ciborium = "0.2.2"
+chrono = { version = "0.4", features = ["serde"] }
+ecdsa = { version = "0.16", features = ["signing", "verifying", "serde"] }
+hex = "0.4.3"
+k256 = { version = "0.13", features = ["serde"] }
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+sha256 = "1.5.0"
+thiserror = "1.0"
+uint = "0.9.5"
+uuid = { version = "1", features = ["v4", "serde"] }

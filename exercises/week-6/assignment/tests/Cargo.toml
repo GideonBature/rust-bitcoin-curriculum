@@ -1,0 +1,13 @@
+[package]
+name = "week6-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dev-dependencies]
+btclib = { path = "../../../cohort-workspace/lib" }
+miner = { path = "../../../cohort-workspace/miner" }
+chrono = "0.4"

@@ -1,0 +1,9 @@
+[package]
+name = "rust-kata"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+thiserror = "2"
+
+# Enable strict lints once all TODOs are complete (assignment requirement).

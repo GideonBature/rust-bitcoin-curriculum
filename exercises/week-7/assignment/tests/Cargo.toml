@@ -1,0 +1,12 @@
+[package]
+name = "week7-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dev-dependencies]
+btclib = { path = "../../../cohort-workspace/lib" }
+node = { path = "../../../cohort-workspace/node" }
